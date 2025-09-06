@@ -11,6 +11,8 @@ AuthResponseModel _$AuthResponseModelFromJson(Map<String, dynamic> json) =>
       message: json['message'] as String,
       user: User.fromJson(json['user'] as Map<String, dynamic>),
       token: json['token'] as String,
+      statusMsg: json['statusMsg'] as String?,
+      errorMessage: json['errorMessage'] as String?,
     );
 
 Map<String, dynamic> _$AuthResponseModelToJson(AuthResponseModel instance) =>
@@ -18,6 +20,8 @@ Map<String, dynamic> _$AuthResponseModelToJson(AuthResponseModel instance) =>
       'message': instance.message,
       'user': instance.user,
       'token': instance.token,
+      'statusMsg': instance.statusMsg,
+      'errorMessage': instance.errorMessage,
     };
 
 User _$UserFromJson(Map<String, dynamic> json) => User(

@@ -1,8 +1,11 @@
 import 'package:dartz/dartz.dart';
+import 'package:ecommerce_c15_str/core/cache/cache_helper.dart';
+
 import 'package:ecommerce_c15_str/core/error/failures.dart';
 import 'package:ecommerce_c15_str/features/auth/data/datasources/auth_remote_ds.dart';
 import 'package:ecommerce_c15_str/features/auth/data/models/auth_response_model.dart';
 import 'package:ecommerce_c15_str/features/auth/data/models/login_request.dart';
+import 'package:ecommerce_c15_str/features/auth/data/models/signup_request.dart';
 import 'package:ecommerce_c15_str/features/auth/domain/repository/auth_repo.dart';
 import 'package:injectable/injectable.dart';
 
@@ -18,7 +21,21 @@ class AuthRepoImpl implements AuthRepo {
   ) async {
     try {
       var result = await authRemoteDS.login(request);
-      if(result.message != "success"){
+      if (result.message != "success") {
+        return Left(WrongPasswordFailure(message: result.message));
+      }
+      CacheHelper.saveString("token", result.token);
+      return Right(result);
+    } catch (e) {
+      return Left(GeneralFailure(message: e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<CommerceFailure, AuthResponseModel>> signUp(SignupRequest request) async{
+    try {
+      var result = await authRemoteDS.signUp(request);
+      if (result.message != "success") {
         return Left(WrongPasswordFailure(message: result.message));
       }
       return Right(result);

@@ -7,11 +7,15 @@ class AuthResponseModel {
   final String message;
   final User user;
   final String token;
+  final String? statusMsg;  // Optional field for error response
+  final String? errorMessage;  // Optional field for error message
 
   AuthResponseModel({
     required this.message,
     required this.user,
     required this.token,
+    this.statusMsg,
+    this.errorMessage,
   });
 
   factory AuthResponseModel.fromJson(Map<String, dynamic> json) =>
