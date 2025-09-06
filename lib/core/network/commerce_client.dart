@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:ecommerce_c15_str/features/auth/data/models/auth_response_model.dart';
 import 'package:ecommerce_c15_str/features/auth/data/models/login_request.dart';
+import 'package:ecommerce_c15_str/features/main_layout/home/data/models/category_model.dart';
 import 'package:injectable/injectable.dart';
 import 'package:json_annotation/json_annotation.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
@@ -14,6 +15,9 @@ abstract class CommerceClient {
 
   @POST('auth/signin')
   Future<AuthResponseModel> login(@Body() LoginRequest request);
+
+  @GET('categories')
+  Future<CategoryModel> getCategories();
 }
 
 @module

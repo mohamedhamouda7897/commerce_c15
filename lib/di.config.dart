@@ -20,6 +20,7 @@ import 'features/auth/data/reposiotry/auth_repo_impl.dart' as _i291;
 import 'features/auth/domain/repository/auth_repo.dart' as _i38;
 import 'features/auth/domain/usecases/login_usecase.dart' as _i206;
 import 'features/auth/presentation/bloc/auth_bloc.dart' as _i363;
+import 'features/main_layout/home/data/datasources/ds.dart' as _i599;
 
 extension GetItInjectableX on _i174.GetIt {
   // initializes the registration of main-scope dependencies inside of GetIt
@@ -31,6 +32,7 @@ extension GetItInjectableX on _i174.GetIt {
     final dioModule = _$DioModule();
     gh.factory<_i361.Dio>(() => dioModule.dio);
     gh.lazySingleton<_i56.CommerceClient>(() => dioModule.commerceClient);
+    gh.factory<_i599.HomeDs>(() => _i599.HomeDsImpl());
     gh.factory<_i431.AuthRemoteDS>(() => _i789.AuthRemoteDSImpl());
     gh.factory<_i38.AuthRepo>(
       () => _i291.AuthRepoImpl(gh<_i431.AuthRemoteDS>()),
