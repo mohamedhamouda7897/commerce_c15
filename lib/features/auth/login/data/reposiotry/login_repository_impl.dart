@@ -25,7 +25,6 @@ class LoginRepositoryImpl implements LoginRepository {
         return Left(WrongPasswordFailure(message: result.message));
       }
       await prefs.setString(ConstantKey.tokenKey, result.token);
-      print("Saved token: ${prefs.getString(ConstantKey.tokenKey)}");
       return Right(result);
     } catch (e) {
       return Left(GeneralFailure(message: e.toString()));

@@ -13,7 +13,6 @@ void main() async {
 
   final prefs = await SharedPreferences.getInstance();
   final token = prefs.getString(ConstantKey.tokenKey);
-  print("Token at app start: $token");
   runApp(
     MainApp(startRoute: token == null ? Routes.signInRoute : Routes.mainRoute),
   );

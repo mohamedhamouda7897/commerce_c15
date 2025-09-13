@@ -25,7 +25,6 @@ class SignUpRepositoryImpl extends SignUpRepository {
         return Left(GeneralFailure(message: result.message));
       }
       await prefs.setString(ConstantKey.tokenKey, result.token);
-      print("Saved token: ${prefs.getString(ConstantKey.tokenKey)}");
       return Right(result);
     } catch (e) {
       return left(GeneralFailure(message: e.toString()));
