@@ -1,20 +1,20 @@
-abstract class CommerceFailure {
+abstract class Failures {
   String? message;
 
-  CommerceFailure({this.message});
+  Failures({this.message});
 }
 
-class GeneralFailure extends CommerceFailure {
+class GeneralFailure extends Failures {
   GeneralFailure({super.message});
 }
 
 
-class WrongPasswordFailure extends CommerceFailure {
+class WrongPasswordFailure extends Failures {
   WrongPasswordFailure({super.message});
 }
 
 
-class NetworkFailure extends CommerceFailure {
+class NetworkFailure extends Failures {
   NetworkFailure({super.message});
 }
 

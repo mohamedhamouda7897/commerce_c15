@@ -1,8 +1,9 @@
 import 'package:dio/dio.dart';
-import 'package:ecommerce_c15_str/features/auth/data/models/auth_response_model.dart';
-import 'package:ecommerce_c15_str/features/auth/data/models/login_request.dart';
+import 'package:ecommerce_c15_str/features/auth/login/data/models/login_response_model.dart';
+import 'package:ecommerce_c15_str/features/auth/login/data/models/login_request.dart';
+import 'package:ecommerce_c15_str/features/auth/sign_up/data/models/sign_up_request.dart';
+import 'package:ecommerce_c15_str/features/auth/sign_up/data/models/sign_up_response.dart';
 import 'package:injectable/injectable.dart';
-import 'package:json_annotation/json_annotation.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 import 'package:retrofit/retrofit.dart';
 
@@ -13,7 +14,9 @@ abstract class CommerceClient {
   factory CommerceClient(Dio dio, {String? baseUrl}) = _CommerceClient;
 
   @POST('auth/signin')
-  Future<AuthResponseModel> login(@Body() LoginRequest request);
+  Future<LoginResponseModel> login(@Body() LoginRequest request);
+  @POST('auth/signup')
+  Future<SignUpResponse> signUp(@Body() SignUpRequest request);
 }
 
 @module
