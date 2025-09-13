@@ -2,7 +2,7 @@ part of 'sign_up_bloc.dart';
 
 class SignUpState {
   final RequestState? signUpRequestState;
-  final SignUpResponse? signUpResponseModel;
+  final SignUpResponseModel? signUpResponseModel;
   final Failures? signUpFailure;
 
   SignUpState({
@@ -13,7 +13,7 @@ class SignUpState {
 
   SignUpState copyWith({
     RequestState? signUpRequestState,
-    SignUpResponse? signUpResponseModel,
+    SignUpResponseModel? signUpResponseModel,
     Failures? signUpFailure,
   }) {
     return SignUpState(

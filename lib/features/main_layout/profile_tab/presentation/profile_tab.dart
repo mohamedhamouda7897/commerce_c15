@@ -33,30 +33,37 @@ class ProfileTabState extends State<ProfileTab> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-
-              SizedBox(height: AppSize.s190.h),
+              SizedBox(height: AppMargin.m5.h),
               Text(
                 'Welcome, Mohamed',
                 style: getSemiBoldStyle(
-                    color: ColorManager.primary, fontSize: FontSize.s18),
+                  color: ColorManager.primary,
+                  fontSize: FontSize.s18,
+                ),
               ),
               Text(
                 'mohamed.N@gmail.com',
                 style: getRegularStyle(
-                    color: ColorManager.primary..withValues(alpha: 0.5),
-                    fontSize: FontSize.s14),
+                  color: ColorManager.primary..withValues(alpha: 0.5),
+                  fontSize: FontSize.s14,
+                ),
               ),
               SizedBox(height: AppSize.s18.h),
               BuildTextField(
-                borderBackgroundColor: ColorManager.primary.withValues(alpha: 0.5),
+                borderBackgroundColor: ColorManager.primary.withValues(
+                  alpha: 0.5,
+                ),
                 readOnly: isFullNameReadOnly,
                 backgroundColor: ColorManager.white,
                 hint: 'Enter your full name',
                 label: 'Full Name',
-                controller:
-                    TextEditingController(text: 'Mohamed Mohamed Nabil'),
+                controller: TextEditingController(
+                  text: 'Mohamed Mohamed Nabil',
+                ),
                 labelTextStyle: getMediumStyle(
-                    color: ColorManager.primary, fontSize: FontSize.s18),
+                  color: ColorManager.primary,
+                  fontSize: FontSize.s18,
+                ),
                 suffixIcon: IconButton(
                   icon: SvgPicture.asset(SvgAssets.edit),
                   onPressed: () {
@@ -67,19 +74,24 @@ class ProfileTabState extends State<ProfileTab> {
                 ),
                 textInputType: TextInputType.text,
                 validation: AppValidators.validateFullName,
-                hintTextStyle: getRegularStyle(color: ColorManager.primary)
-                    .copyWith(fontSize: 18.sp),
+                hintTextStyle: getRegularStyle(
+                  color: ColorManager.primary,
+                ).copyWith(fontSize: 18.sp),
               ),
               SizedBox(height: AppSize.s18.h),
               BuildTextField(
-                borderBackgroundColor: ColorManager.primary.withValues(alpha: 0.5),
+                borderBackgroundColor: ColorManager.primary.withValues(
+                  alpha: 0.5,
+                ),
                 readOnly: isEmailReadOnly,
                 backgroundColor: ColorManager.white,
                 hint: 'Enter your email address',
                 label: 'E-mail address',
                 controller: TextEditingController(text: 'mohamed.N@gmail.com'),
                 labelTextStyle: getMediumStyle(
-                    color: ColorManager.primary, fontSize: FontSize.s18),
+                  color: ColorManager.primary,
+                  fontSize: FontSize.s18,
+                ),
                 suffixIcon: IconButton(
                   icon: SvgPicture.asset(SvgAssets.edit),
                   onPressed: () {
@@ -90,8 +102,9 @@ class ProfileTabState extends State<ProfileTab> {
                 ),
                 textInputType: TextInputType.emailAddress,
                 validation: AppValidators.validateEmail,
-                hintTextStyle: getRegularStyle(color: ColorManager.primary)
-                    .copyWith(fontSize: 18.sp),
+                hintTextStyle: getRegularStyle(
+                  color: ColorManager.primary,
+                ).copyWith(fontSize: 18.sp),
               ),
               SizedBox(height: AppSize.s18.h),
               BuildTextField(
@@ -101,30 +114,39 @@ class ProfileTabState extends State<ProfileTab> {
                   });
                 },
                 controller: TextEditingController(text: '123456789123456'),
-                borderBackgroundColor: ColorManager.primary.withValues(alpha: 0.5),
+                borderBackgroundColor: ColorManager.primary.withValues(
+                  alpha: 0.5,
+                ),
                 readOnly: isPasswordReadOnly,
                 backgroundColor: ColorManager.white,
                 hint: 'Enter your password',
                 label: 'Password',
                 isObscured: true,
                 labelTextStyle: getMediumStyle(
-                    color: ColorManager.primary, fontSize: FontSize.s18),
+                  color: ColorManager.primary,
+                  fontSize: FontSize.s18,
+                ),
                 suffixIcon: SvgPicture.asset(SvgAssets.edit),
                 textInputType: TextInputType.text,
                 validation: AppValidators.validatePassword,
-                hintTextStyle: getRegularStyle(color: ColorManager.primary)
-                    .copyWith(fontSize: 18.sp),
+                hintTextStyle: getRegularStyle(
+                  color: ColorManager.primary,
+                ).copyWith(fontSize: 18.sp),
               ),
               SizedBox(height: AppSize.s18.h),
               BuildTextField(
                 controller: TextEditingController(text: '01122118855'),
-                borderBackgroundColor: ColorManager.primary.withValues(alpha: 0.5),
+                borderBackgroundColor: ColorManager.primary.withValues(
+                  alpha: 0.5,
+                ),
                 readOnly: isMobileNumberReadOnly,
                 backgroundColor: ColorManager.white,
                 hint: 'Enter your mobile no.',
                 label: 'Your mobile number',
                 labelTextStyle: getMediumStyle(
-                    color: ColorManager.primary, fontSize: FontSize.s18),
+                  color: ColorManager.primary,
+                  fontSize: FontSize.s18,
+                ),
                 suffixIcon: IconButton(
                   icon: SvgPicture.asset(SvgAssets.edit),
                   onPressed: () {
@@ -135,20 +157,26 @@ class ProfileTabState extends State<ProfileTab> {
                 ),
                 textInputType: TextInputType.phone,
                 validation: AppValidators.validatePhoneNumber,
-                hintTextStyle: getRegularStyle(color: ColorManager.primary)
-                    .copyWith(fontSize: 18.sp),
+                hintTextStyle: getRegularStyle(
+                  color: ColorManager.primary,
+                ).copyWith(fontSize: 18.sp),
               ),
               SizedBox(height: AppSize.s18.h),
               BuildTextField(
-                controller:
-                    TextEditingController(text: '6th October, street 11.....'),
-                borderBackgroundColor: ColorManager.primary.withValues(alpha: 0.5),
+                controller: TextEditingController(
+                  text: '6th October, street 11.....',
+                ),
+                borderBackgroundColor: ColorManager.primary.withValues(
+                  alpha: 0.5,
+                ),
                 readOnly: isAddressReadOnly,
                 backgroundColor: ColorManager.white,
                 hint: '6th October, street 11.....',
                 label: 'Your Address',
                 labelTextStyle: getMediumStyle(
-                    color: ColorManager.primary, fontSize: FontSize.s18),
+                  color: ColorManager.primary,
+                  fontSize: FontSize.s18,
+                ),
                 suffixIcon: IconButton(
                   icon: SvgPicture.asset(SvgAssets.edit),
                   onPressed: () {
@@ -159,8 +187,9 @@ class ProfileTabState extends State<ProfileTab> {
                 ),
                 textInputType: TextInputType.streetAddress,
                 validation: AppValidators.validateFullName,
-                hintTextStyle: getRegularStyle(color: ColorManager.primary)
-                    .copyWith(fontSize: 18.sp),
+                hintTextStyle: getRegularStyle(
+                  color: ColorManager.primary,
+                ).copyWith(fontSize: 18.sp),
               ),
               SizedBox(height: AppSize.s50.h),
             ],

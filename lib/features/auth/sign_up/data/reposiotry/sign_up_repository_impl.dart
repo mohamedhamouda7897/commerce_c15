@@ -3,7 +3,7 @@ import 'package:ecommerce_c15_str/core/constant/constant_key.dart';
 import 'package:ecommerce_c15_str/core/error/failures.dart';
 import 'package:ecommerce_c15_str/features/auth/sign_up/data/datasources/sign_up_remote_ds.dart';
 import 'package:ecommerce_c15_str/features/auth/sign_up/data/models/sign_up_request.dart';
-import 'package:ecommerce_c15_str/features/auth/sign_up/data/models/sign_up_response.dart';
+import 'package:ecommerce_c15_str/features/auth/sign_up/data/models/sign_up_response_model.dart';
 import 'package:ecommerce_c15_str/features/auth/sign_up/domain/repository/sign_up_repository.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -15,7 +15,7 @@ class SignUpRepositoryImpl extends SignUpRepository {
   SignUpRepositoryImpl(this.signUpRemoteDs);
 
   @override
-  Future<Either<Failures, SignUpResponse>> signUp(SignUpRequest request) async {
+  Future<Either<Failures, SignUpResponseModel>> signUp(SignUpRequest request) async {
     try {
       final prefs = await SharedPreferences.getInstance();
       var result = await signUpRemoteDs.signUp(request);

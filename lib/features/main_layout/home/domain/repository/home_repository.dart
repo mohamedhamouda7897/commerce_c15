@@ -1,0 +1,7 @@
+import 'package:dartz/dartz.dart';
+import 'package:ecommerce_c15_str/core/error/failures.dart';
+import 'package:ecommerce_c15_str/features/main_layout/home/data/model/categories_response_model.dart';
+
+abstract class HomeRepository {
+  Future<Either<Failures, CategoriesResponseModel>> getAllCategories();
+}

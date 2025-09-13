@@ -6,7 +6,6 @@ import 'package:ecommerce_c15_str/core/resources/values_manager.dart';
 import 'package:ecommerce_c15_str/core/routes_manager/routes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/svg.dart';
 
 class HomeScreenAppBar extends StatelessWidget implements PreferredSizeWidget {
   final bool? automaticallyImplyLeading;
@@ -19,13 +18,12 @@ class HomeScreenAppBar extends StatelessWidget implements PreferredSizeWidget {
       scrolledUnderElevation: 0,
       surfaceTintColor: Colors.transparent,
       automaticallyImplyLeading: automaticallyImplyLeading ?? false,
-      title: SvgPicture.asset(
-        SvgAssets.routeLogo,
-        height: 25.h,
-        width: 25.w,
-        colorFilter: const ColorFilter.mode(
-          ColorManager.textColor,
-          BlendMode.srcIn,
+      title: SizedBox(
+        child: Text(
+          "MegaMart",
+          style: getSemiBoldStyle(
+            color: ColorManager.primary,
+          ).copyWith(fontSize: AppSize.s24),
         ),
       ),
       bottom: PreferredSize(

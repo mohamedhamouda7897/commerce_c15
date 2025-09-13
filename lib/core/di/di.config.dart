@@ -35,6 +35,16 @@ import '../../features/auth/sign_up/domain/usecases/sign_up_use_case.dart'
     as _i365;
 import '../../features/auth/sign_up/presentation/bloc/sign_up_bloc.dart'
     as _i130;
+import '../../features/main_layout/home/data/data_source/home_remote_ds.dart'
+    as _i944;
+import '../../features/main_layout/home/data/repository/home_repository_impl.dart'
+    as _i70;
+import '../../features/main_layout/home/domain/repository/home_repository.dart'
+    as _i556;
+import '../../features/main_layout/home/domain/usecases/get_all_categories_use_case.dart'
+    as _i791;
+import '../../features/main_layout/home/presentation/bloc/home_bloc.dart'
+    as _i53;
 import '../network/commerce_client.dart' as _i85;
 
 extension GetItInjectableX on _i174.GetIt {
@@ -49,6 +59,10 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i85.CommerceClient>(() => dioModule.commerceClient);
     gh.factory<_i342.LoginRemoteDS>(() => _i797.LoginRemoteDSImpl());
     gh.factory<_i177.SignUpRemoteDs>(() => _i708.SignUpRemoteDsImpl());
+    gh.factory<_i944.HomeRemoteDs>(() => _i944.HomeRemoteDsImpl());
+    gh.factory<_i556.HomeRepository>(
+      () => _i70.HomeRepositoryImpl(gh<_i944.HomeRemoteDs>()),
+    );
     gh.factory<_i988.SignUpRepository>(
       () => _i120.SignUpRepositoryImpl(gh<_i177.SignUpRemoteDs>()),
     );
@@ -64,7 +78,13 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i401.LoginUseCase>(
       () => _i401.LoginUseCase(gh<_i354.LoginRepository>()),
     );
+    gh.factory<_i791.GetAllCategoriesUseCase>(
+      () => _i791.GetAllCategoriesUseCase(gh<_i556.HomeRepository>()),
+    );
     gh.factory<_i885.AuthBloc>(() => _i885.AuthBloc(gh<_i401.LoginUseCase>()));
+    gh.factory<_i53.HomeBloc>(
+      () => _i53.HomeBloc(gh<_i791.GetAllCategoriesUseCase>()),
+    );
     return this;
   }
 }

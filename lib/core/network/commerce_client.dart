@@ -2,7 +2,8 @@ import 'package:dio/dio.dart';
 import 'package:ecommerce_c15_str/features/auth/login/data/models/login_response_model.dart';
 import 'package:ecommerce_c15_str/features/auth/login/data/models/login_request.dart';
 import 'package:ecommerce_c15_str/features/auth/sign_up/data/models/sign_up_request.dart';
-import 'package:ecommerce_c15_str/features/auth/sign_up/data/models/sign_up_response.dart';
+import 'package:ecommerce_c15_str/features/auth/sign_up/data/models/sign_up_response_model.dart';
+import 'package:ecommerce_c15_str/features/main_layout/home/data/model/categories_response_model.dart';
 import 'package:injectable/injectable.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 import 'package:retrofit/retrofit.dart';
@@ -15,8 +16,12 @@ abstract class CommerceClient {
 
   @POST('auth/signin')
   Future<LoginResponseModel> login(@Body() LoginRequest request);
+
   @POST('auth/signup')
-  Future<SignUpResponse> signUp(@Body() SignUpRequest request);
+  Future<SignUpResponseModel> signUp(@Body() SignUpRequest request);
+
+  @GET('categories')
+  Future<CategoriesResponseModel> getAllCategories();
 }
 
 @module
