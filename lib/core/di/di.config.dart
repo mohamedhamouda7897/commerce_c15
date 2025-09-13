@@ -41,6 +41,8 @@ import '../../features/main_layout/home/data/repository/home_repository_impl.dar
     as _i70;
 import '../../features/main_layout/home/domain/repository/home_repository.dart'
     as _i556;
+import '../../features/main_layout/home/domain/usecases/get_all_brands_use_case.dart'
+    as _i1072;
 import '../../features/main_layout/home/domain/usecases/get_all_categories_use_case.dart'
     as _i791;
 import '../../features/main_layout/home/presentation/bloc/home_bloc.dart'
@@ -81,9 +83,15 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i791.GetAllCategoriesUseCase>(
       () => _i791.GetAllCategoriesUseCase(gh<_i556.HomeRepository>()),
     );
+    gh.factory<_i1072.GetAllBrandsUseCase>(
+      () => _i1072.GetAllBrandsUseCase(gh<_i556.HomeRepository>()),
+    );
     gh.factory<_i885.AuthBloc>(() => _i885.AuthBloc(gh<_i401.LoginUseCase>()));
     gh.factory<_i53.HomeBloc>(
-      () => _i53.HomeBloc(gh<_i791.GetAllCategoriesUseCase>()),
+      () => _i53.HomeBloc(
+        gh<_i791.GetAllCategoriesUseCase>(),
+        gh<_i1072.GetAllBrandsUseCase>(),
+      ),
     );
     return this;
   }

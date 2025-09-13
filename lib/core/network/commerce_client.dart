@@ -3,6 +3,7 @@ import 'package:ecommerce_c15_str/features/auth/login/data/models/login_response
 import 'package:ecommerce_c15_str/features/auth/login/data/models/login_request.dart';
 import 'package:ecommerce_c15_str/features/auth/sign_up/data/models/sign_up_request.dart';
 import 'package:ecommerce_c15_str/features/auth/sign_up/data/models/sign_up_response_model.dart';
+import 'package:ecommerce_c15_str/features/main_layout/home/data/model/brands_response_model.dart';
 import 'package:ecommerce_c15_str/features/main_layout/home/data/model/categories_response_model.dart';
 import 'package:injectable/injectable.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
@@ -22,6 +23,9 @@ abstract class CommerceClient {
 
   @GET('categories')
   Future<CategoriesResponseModel> getAllCategories();
+
+  @GET('brands')
+  Future<BrandsResponseModel> getAllBrands();
 }
 
 @module
