@@ -19,15 +19,27 @@ class HomeScreenAppBar extends StatelessWidget implements PreferredSizeWidget {
       surfaceTintColor: Colors.transparent,
       automaticallyImplyLeading: automaticallyImplyLeading ?? false,
       title: SizedBox(
-        child: Text(
-          "MegaMart",
-          style: getSemiBoldStyle(
-            color: ColorManager.primary,
-          ).copyWith(fontSize: AppSize.s24),
+        child: Text.rich(
+          TextSpan(
+            children: <TextSpan>[
+              TextSpan(
+                text: "Mega *_",
+                style: getSemiBoldStyle(
+                  color: ColorManager.primary,
+                ).copyWith(fontSize: AppSize.s24.sp),
+              ),
+              TextSpan(
+                text: "_^ Mart",
+                style: getSemiBoldStyle(
+                  color: ColorManager.red,
+                ).copyWith(fontSize: AppSize.s24.sp),
+              ),
+            ],
+          ),
         ),
       ),
       bottom: PreferredSize(
-        preferredSize: const Size(AppSize.s100, AppSize.s60),
+        preferredSize:  Size(AppSize.s100.w, AppSize.s60.h),
         child: Padding(
           padding: const EdgeInsets.all(AppPadding.p8),
           child: Row(
@@ -37,7 +49,7 @@ class HomeScreenAppBar extends StatelessWidget implements PreferredSizeWidget {
                   cursorColor: ColorManager.primary,
                   style: getRegularStyle(
                     color: ColorManager.primary,
-                    fontSize: FontSize.s16,
+                    fontSize: FontSize.s16.sp,
                   ),
                   decoration: InputDecoration(
                     contentPadding: EdgeInsets.symmetric(
@@ -47,36 +59,36 @@ class HomeScreenAppBar extends StatelessWidget implements PreferredSizeWidget {
                     focusedErrorBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10000),
                       borderSide: BorderSide(
-                        width: AppSize.s1,
+                        width: AppSize.s1.w,
                         color: ColorManager.primary,
                       ),
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10000),
                       borderSide: BorderSide(
-                        width: AppSize.s1,
+                        width: AppSize.s1.w,
                         color: ColorManager.primary,
                       ),
                     ),
                     disabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10000),
                       borderSide: BorderSide(
-                        width: AppSize.s1,
+                        width: AppSize.s1.w,
                         color: ColorManager.primary,
                       ),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10000),
                       borderSide: BorderSide(
-                        width: AppSize.s1,
+                        width: AppSize.s1.w,
                         color: ColorManager.primary,
                       ),
                     ),
                     errorBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10000),
                       borderSide: BorderSide(
-                        width: AppSize.s1,
-                        color: ColorManager.error,
+                        width: AppSize.s1.w,
+                        color: ColorManager.red,
                       ),
                     ),
                     prefixIcon: ImageIcon(
@@ -86,7 +98,7 @@ class HomeScreenAppBar extends StatelessWidget implements PreferredSizeWidget {
                     hintText: "what do you search for?",
                     hintStyle: getRegularStyle(
                       color: ColorManager.primary,
-                      fontSize: FontSize.s16,
+                      fontSize: FontSize.s16.sp,
                     ),
                   ),
                 ),

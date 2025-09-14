@@ -15,38 +15,31 @@ class CustomCategoryWidget extends StatelessWidget {
     return Column(
       children: [
         CachedNetworkImage(
-          height: 100,
-          width: 100,
+          height: 80.h,
+          width: 80.w,
           fit: BoxFit.cover,
           imageUrl: category.image,
           placeholder: (context, url) =>
               Center(child: const CircularProgressIndicator()),
           errorWidget: (context, url, error) =>
               const Center(child: Icon(Icons.error)),
+          memCacheHeight: 80,
+          memCacheWidth: 80,
           imageBuilder: (context, imageProvider) {
             return Container(
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                image: DecorationImage(image: imageProvider, fit: BoxFit.cover),
+                image: DecorationImage(image: imageProvider, fit: BoxFit.fill),
               ),
             );
           },
         ),
-        // ClipRRect(
-        //   borderRadius: BorderRadius.circular(100.r),
-        //   child: Container(
-        //     height: 100.h,
-        //     width: 100.w,
-        //     decoration: const BoxDecoration(shape: BoxShape.circle),
-        //     child: Image.asset(
-        //       ImageAssets.categoryHomeImage,
-        //       fit: BoxFit.cover,
-        //     ),
-        //   ),
-        // ),
-        SizedBox(height: 8.h),
+
+        SizedBox(height: 10.h),
         Text(
           category.name,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
           style: getRegularStyle(color: ColorManager.darkBlue, fontSize: 14.sp),
         ),
       ],

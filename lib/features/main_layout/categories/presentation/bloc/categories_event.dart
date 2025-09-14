@@ -1,5 +1,15 @@
 part of 'categories_bloc.dart';
 
-abstract class CategoriesEvent extends Equatable {
-  const CategoriesEvent();
+sealed class CategoriesEvent extends Equatable {}
+
+class GetCategoriesEvent extends CategoriesEvent {
+  @override
+  List<Object?> get props => [];
+}
+
+class GetSubCategoriesEvent extends CategoriesEvent {
+  final String categoryId;
+   GetSubCategoriesEvent({required this.categoryId});
+  @override
+  List<Object?> get props => [categoryId];
 }

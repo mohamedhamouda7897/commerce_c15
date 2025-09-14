@@ -77,31 +77,34 @@ class _HomeTabState extends State<HomeTab> {
                 Column(
                   children: [
                     CustomSectionBar(
-                      sectionNname: 'Categories',
+                      sectionName: 'Categories',
                       function: () {},
                     ),
+
+                    SizedBox(height: 12.h),
                     SizedBox(
                       height: 270.h,
                       child: GridView.builder(
                         scrollDirection: Axis.horizontal,
-                        itemCount:
-                            state.categoriesResponseModel?.data.length ?? 0,
-                        gridDelegate:
-                            const SliverGridDelegateWithMaxCrossAxisExtent(
-                              maxCrossAxisExtent: 150,
-                              mainAxisSpacing: 10,
-                              crossAxisSpacing: 10,
-                            ),
                         itemBuilder: (context, index) {
-                          return CustomCategoryWidget(
-                            category:
-                                state.categoriesResponseModel!.data[index],
+                          return Expanded(
+                            child: CustomCategoryWidget(
+                              category:
+                                  state.categoriesResponseModel!.data[index],
+                            ),
                           );
                         },
+                        itemCount:
+                            state.categoriesResponseModel?.data.length ?? 0,
+                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 2,
+                          mainAxisExtent: 140.h,
+                          crossAxisSpacing: 10,
+                          mainAxisSpacing: 10,
+                        ),
                       ),
                     ),
-                    SizedBox(height: 12.h),
-                    CustomSectionBar(sectionNname: 'Brands', function: () {}),
+                    CustomSectionBar(sectionName: 'Brands', function: () {}),
                     SizedBox(
                       height: 270.h,
                       child: GridView.builder(
@@ -112,17 +115,16 @@ class _HomeTabState extends State<HomeTab> {
                           );
                         },
                         itemCount: state.brandsResponseModel?.data.length ?? 0,
-                        gridDelegate:
-                             SliverGridDelegateWithFixedCrossAxisCount(
-                               crossAxisCount: 2,
-                               mainAxisExtent: 140.h,
-                               crossAxisSpacing: 10,
-                               mainAxisSpacing: 10,
-                            ),
+                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 2,
+                          mainAxisExtent: 140.h,
+                          crossAxisSpacing: 10,
+                          mainAxisSpacing: 10,
+                        ),
                       ),
                     ),
                     CustomSectionBar(
-                      sectionNname: 'Most Selling Products',
+                      sectionName: 'Most Selling Products',
                       function: () {},
                     ),
                     SizedBox(

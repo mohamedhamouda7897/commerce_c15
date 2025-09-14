@@ -52,7 +52,7 @@ class SignInScreen extends StatelessWidget {
                     children: [
                       SizedBox(height: AppSize.s40.h),
                       Text(
-                        'Welcome Back To Route',
+                        'Welcome Back To MegaMart',
                         style: getBoldStyle(
                           color: ColorManager.white,
                         ).copyWith(fontSize: FontSize.s24.sp),
@@ -66,8 +66,8 @@ class SignInScreen extends StatelessWidget {
                       SizedBox(height: AppSize.s50.h),
                       BuildTextField(
                         backgroundColor: ColorManager.white,
-                        hint: 'enter your name',
-                        label: 'User name',
+                        hint: 'enter your email',
+                        label: 'Email',
                         controller: emailController,
                         textInputType: TextInputType.emailAddress,
                         validation: AppValidators.validateEmail,

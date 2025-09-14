@@ -13,7 +13,7 @@ part 'home_state.dart';
 
 @injectable
 class HomeBloc extends Bloc<HomeEvents, HomeState> {
-  GetAllCategoriesUseCase getAllCategoriesUseCase;
+  GetCategoriesUseCase getAllCategoriesUseCase;
   GetAllBrandsUseCase getAllBrandsUseCase;
 
   HomeBloc(this.getAllCategoriesUseCase, this.getAllBrandsUseCase)

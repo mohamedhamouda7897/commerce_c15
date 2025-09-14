@@ -4,10 +4,10 @@ import 'package:ecommerce_c15_str/features/main_layout/home/data/model/categorie
 import 'package:ecommerce_c15_str/features/main_layout/home/domain/repository/home_repository.dart';
 import 'package:injectable/injectable.dart';
 @injectable
-class GetAllCategoriesUseCase {
+class GetCategoriesUseCase {
   final HomeRepository homeRepository;
 
-  GetAllCategoriesUseCase(this.homeRepository);
+  GetCategoriesUseCase(this.homeRepository);
 
   Future<Either<Failures, CategoriesResponseModel>> call() {
     return homeRepository.getAllCategories();

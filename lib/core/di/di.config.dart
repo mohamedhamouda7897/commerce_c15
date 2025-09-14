@@ -35,6 +35,16 @@ import '../../features/auth/sign_up/domain/usecases/sign_up_use_case.dart'
     as _i365;
 import '../../features/auth/sign_up/presentation/bloc/sign_up_bloc.dart'
     as _i130;
+import '../../features/main_layout/categories/data/data_source/remote_ds.dart'
+    as _i423;
+import '../../features/main_layout/categories/data/repository/categories_repository_impl.dart'
+    as _i215;
+import '../../features/main_layout/categories/domain/repository/categories_repository.dart'
+    as _i609;
+import '../../features/main_layout/categories/domain/usecases/get_sub_categories_use_case.dart'
+    as _i282;
+import '../../features/main_layout/categories/presentation/bloc/categories_bloc.dart'
+    as _i72;
 import '../../features/main_layout/home/data/data_source/home_remote_ds.dart'
     as _i944;
 import '../../features/main_layout/home/data/repository/home_repository_impl.dart'
@@ -61,12 +71,19 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i85.CommerceClient>(() => dioModule.commerceClient);
     gh.factory<_i342.LoginRemoteDS>(() => _i797.LoginRemoteDSImpl());
     gh.factory<_i177.SignUpRemoteDs>(() => _i708.SignUpRemoteDsImpl());
+    gh.factory<_i423.CategoriesRemoteDs>(() => _i423.CategoriesRemoteDsImpl());
     gh.factory<_i944.HomeRemoteDs>(() => _i944.HomeRemoteDsImpl());
     gh.factory<_i556.HomeRepository>(
       () => _i70.HomeRepositoryImpl(gh<_i944.HomeRemoteDs>()),
     );
+    gh.factory<_i609.CategoriesRepository>(
+      () => _i215.CategoriesRepositoryImpl(gh<_i423.CategoriesRemoteDs>()),
+    );
     gh.factory<_i988.SignUpRepository>(
       () => _i120.SignUpRepositoryImpl(gh<_i177.SignUpRemoteDs>()),
+    );
+    gh.factory<_i282.GetSubCategoriesUseCase>(
+      () => _i282.GetSubCategoriesUseCase(gh<_i609.CategoriesRepository>()),
     );
     gh.factory<_i354.LoginRepository>(
       () => _i918.LoginRepositoryImpl(gh<_i342.LoginRemoteDS>()),
@@ -80,16 +97,22 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i401.LoginUseCase>(
       () => _i401.LoginUseCase(gh<_i354.LoginRepository>()),
     );
-    gh.factory<_i791.GetAllCategoriesUseCase>(
-      () => _i791.GetAllCategoriesUseCase(gh<_i556.HomeRepository>()),
+    gh.factory<_i791.GetCategoriesUseCase>(
+      () => _i791.GetCategoriesUseCase(gh<_i556.HomeRepository>()),
     );
     gh.factory<_i1072.GetAllBrandsUseCase>(
       () => _i1072.GetAllBrandsUseCase(gh<_i556.HomeRepository>()),
     );
     gh.factory<_i885.AuthBloc>(() => _i885.AuthBloc(gh<_i401.LoginUseCase>()));
+    gh.factory<_i72.CategoriesBloc>(
+      () => _i72.CategoriesBloc(
+        gh<_i791.GetCategoriesUseCase>(),
+        gh<_i282.GetSubCategoriesUseCase>(),
+      ),
+    );
     gh.factory<_i53.HomeBloc>(
       () => _i53.HomeBloc(
-        gh<_i791.GetAllCategoriesUseCase>(),
+        gh<_i791.GetCategoriesUseCase>(),
         gh<_i1072.GetAllBrandsUseCase>(),
       ),
     );

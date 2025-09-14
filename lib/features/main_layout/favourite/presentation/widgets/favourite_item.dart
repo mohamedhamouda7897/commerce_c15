@@ -62,12 +62,10 @@ class FavoriteItem extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 HeartButton(onTap: () {
-                  //TODO:remove product from wish list
                 }),
                 SizedBox(height: AppSize.s14.h),
                 AddToCartButton(
                   onPressed: () {
-                    //TODO:add product to cart
                   },
                   text: AppConstants.addToCart,
                 )
