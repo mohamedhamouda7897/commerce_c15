@@ -6,6 +6,7 @@ import 'package:ecommerce_c15_str/features/auth/sign_up/data/models/sign_up_resp
 import 'package:ecommerce_c15_str/features/main_layout/categories/data/models/sub_categories_response_model.dart';
 import 'package:ecommerce_c15_str/features/main_layout/home/data/model/brands_response_model.dart';
 import 'package:ecommerce_c15_str/features/main_layout/home/data/model/categories_response_model.dart';
+import 'package:ecommerce_c15_str/features/product_details/data/model/product_details_wrapper.dart';
 import 'package:ecommerce_c15_str/features/products_screen/data/model/product_response_model.dart';
 import 'package:injectable/injectable.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
@@ -33,6 +34,9 @@ abstract class CommerceClient {
 
   @GET('products')
   Future<ProductResponseModel> getProducts();
+
+  @GET('products/{id}')
+  Future<ProductDetailsWrapper> getProductsDetails(@Path('id') String productId);
 
   @GET('brands')
   Future<BrandsResponseModel> getAllBrands();

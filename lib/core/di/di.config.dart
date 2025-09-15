@@ -35,8 +35,8 @@ import '../../features/auth/sign_up/domain/usecases/sign_up_use_case.dart'
     as _i365;
 import '../../features/auth/sign_up/presentation/bloc/sign_up_bloc.dart'
     as _i130;
-import '../../features/main_layout/categories/data/data_source/remote_ds.dart'
-    as _i423;
+import '../../features/main_layout/categories/data/data_source/categories_remote_ds.dart'
+    as _i410;
 import '../../features/main_layout/categories/data/repository/categories_repository_impl.dart'
     as _i215;
 import '../../features/main_layout/categories/domain/repository/categories_repository.dart'
@@ -57,6 +57,16 @@ import '../../features/main_layout/home/domain/usecases/get_all_categories_use_c
     as _i791;
 import '../../features/main_layout/home/presentation/bloc/home_bloc.dart'
     as _i53;
+import '../../features/product_details/data/data_source/product_details_remote_ds.dart'
+    as _i367;
+import '../../features/product_details/data/repository/product_details_repository_impl.dart'
+    as _i620;
+import '../../features/product_details/domain/repository/product_details_repository.dart'
+    as _i747;
+import '../../features/product_details/domain/usecase/get_product_details_use_case.dart'
+    as _i37;
+import '../../features/product_details/presentation/bloc/product_details_bloc.dart'
+    as _i490;
 import '../../features/products_screen/data/data_source/product_remote_ds.dart'
     as _i530;
 import '../../features/products_screen/data/repository/product_repository_impl.dart'
@@ -85,22 +95,19 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i342.LoginRemoteDS>(() => _i797.LoginRemoteDSImpl());
     gh.factory<_i177.SignUpRemoteDs>(() => _i708.SignUpRemoteDsImpl());
-    gh.factory<_i423.CategoriesRemoteDs>(() => _i423.CategoriesRemoteDsImpl());
     gh.factory<_i944.HomeRemoteDs>(() => _i944.HomeRemoteDsImpl());
+    gh.factory<_i367.ProductDetailsRemoteDs>(
+      () => _i367.ProductDetailsRemoteDsImpl(),
+    );
+    gh.factory<_i410.CategoriesRemoteDs>(() => _i410.CategoriesRemoteDsImpl());
     gh.factory<_i556.HomeRepository>(
       () => _i70.HomeRepositoryImpl(gh<_i944.HomeRemoteDs>()),
     );
     gh.factory<_i630.GetProductUseCase>(
       () => _i630.GetProductUseCase(gh<_i744.ProductRepository>()),
     );
-    gh.factory<_i609.CategoriesRepository>(
-      () => _i215.CategoriesRepositoryImpl(gh<_i423.CategoriesRemoteDs>()),
-    );
     gh.factory<_i988.SignUpRepository>(
       () => _i120.SignUpRepositoryImpl(gh<_i177.SignUpRemoteDs>()),
-    );
-    gh.factory<_i282.GetSubCategoriesUseCase>(
-      () => _i282.GetSubCategoriesUseCase(gh<_i609.CategoriesRepository>()),
     );
     gh.factory<_i923.ProductBloc>(
       () => _i923.ProductBloc(gh<_i630.GetProductUseCase>()),
@@ -117,23 +124,40 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i401.LoginUseCase>(
       () => _i401.LoginUseCase(gh<_i354.LoginRepository>()),
     );
+    gh.factory<_i609.CategoriesRepository>(
+      () => _i215.CategoriesRepositoryImpl(gh<_i410.CategoriesRemoteDs>()),
+    );
+    gh.factory<_i747.ProductDetailsRepository>(
+      () => _i620.ProductDetailsRepositoryImpl(
+        gh<_i367.ProductDetailsRemoteDs>(),
+      ),
+    );
     gh.factory<_i791.GetCategoriesUseCase>(
       () => _i791.GetCategoriesUseCase(gh<_i556.HomeRepository>()),
     );
     gh.factory<_i1072.GetAllBrandsUseCase>(
       () => _i1072.GetAllBrandsUseCase(gh<_i556.HomeRepository>()),
     );
+    gh.factory<_i37.GetProductDetailsUseCase>(
+      () => _i37.GetProductDetailsUseCase(gh<_i747.ProductDetailsRepository>()),
+    );
     gh.factory<_i885.AuthBloc>(() => _i885.AuthBloc(gh<_i401.LoginUseCase>()));
-    gh.factory<_i72.CategoriesBloc>(
-      () => _i72.CategoriesBloc(
-        gh<_i791.GetCategoriesUseCase>(),
-        gh<_i282.GetSubCategoriesUseCase>(),
-      ),
+    gh.factory<_i282.GetSubCategoriesUseCase>(
+      () => _i282.GetSubCategoriesUseCase(gh<_i609.CategoriesRepository>()),
+    );
+    gh.factory<_i490.ProductDetailsBloc>(
+      () => _i490.ProductDetailsBloc(gh<_i37.GetProductDetailsUseCase>()),
     );
     gh.factory<_i53.HomeBloc>(
       () => _i53.HomeBloc(
         gh<_i791.GetCategoriesUseCase>(),
         gh<_i1072.GetAllBrandsUseCase>(),
+      ),
+    );
+    gh.factory<_i72.CategoriesBloc>(
+      () => _i72.CategoriesBloc(
+        gh<_i791.GetCategoriesUseCase>(),
+        gh<_i282.GetSubCategoriesUseCase>(),
       ),
     );
     return this;

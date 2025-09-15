@@ -6,7 +6,12 @@ import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import '../../../../core/resources/color_manager.dart';
 
 class ProductSlider extends StatefulWidget {
-  const ProductSlider({super.key, required this.items, required this.initialIndex});
+  const ProductSlider({
+    super.key,
+    required this.items,
+    required this.initialIndex,
+  });
+
   final List<Widget> items;
   final int initialIndex;
 
@@ -26,6 +31,10 @@ class _ProductSliderState extends State<ProductSlider> {
 
   @override
   Widget build(BuildContext context) {
+    if (widget.items.isEmpty) {
+      return const Center(child: Text("No images available"));
+    }
+
     return Stack(
       alignment: Alignment.bottomCenter,
       children: [
@@ -33,7 +42,7 @@ class _ProductSliderState extends State<ProductSlider> {
           controller: _controller,
           items: widget.items,
           options: CarouselOptions(
-            aspectRatio: 199.w/150.h,
+            aspectRatio: 199.w / 150.h,
             initialPage: widget.initialIndex,
             enlargeCenterPage: true,
             viewportFraction: 1,
@@ -47,9 +56,8 @@ class _ProductSliderState extends State<ProductSlider> {
         Padding(
           padding: EdgeInsets.only(bottom: 8.h),
           child: AnimatedSmoothIndicator(
-            activeIndex: currentIndex,
+            activeIndex: currentIndex.clamp(0, widget.items.length - 1),
             count: widget.items.length,
-            duration: const Duration(microseconds: 0),
             effect: ExpandingDotsEffect(
               dotWidth: 7.w,
               dotHeight: 7.h,
