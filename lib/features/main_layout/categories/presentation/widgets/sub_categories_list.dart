@@ -48,6 +48,7 @@ class SubCategoriesList extends StatelessWidget {
                     state.subCategoriesResponseModel?.data[index].name ?? "",
                     ImageAssets.subcategoryCardImage,
                     goToCategoryProductsListScreen,
+                    state.subCategoriesResponseModel?.data[index].id ?? "",
                   ),
                 ),
                 gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(

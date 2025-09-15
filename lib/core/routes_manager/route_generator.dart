@@ -20,7 +20,10 @@ class RouteGenerator {
         return CupertinoPageRoute(builder: (_) => const ProductsScreen());
 
       case Routes.productDetails:
-        return CupertinoPageRoute(builder: (_) => const ProductDetails());
+        return CupertinoPageRoute(
+          builder: (_) => ProductDetails(),
+          settings: settings,
+        );
 
       case Routes.signInRoute:
         return CupertinoPageRoute(builder: (_) => SignInScreen());

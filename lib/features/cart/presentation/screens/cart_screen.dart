@@ -56,6 +56,7 @@ class CartScreen extends StatelessWidget {
                   size: 40,
                   color: Colors.black,
                   colorName: 'Black',
+                  id: "",
                 ),
                 separatorBuilder: (context, index) =>
                     SizedBox(height: AppSize.s12.h),

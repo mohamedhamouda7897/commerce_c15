@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:ecommerce_c15_str/core/resources/color_manager.dart';
 import 'package:ecommerce_c15_str/core/resources/styles_manager.dart';
 import 'package:ecommerce_c15_str/core/routes_manager/routes.dart';
@@ -10,9 +11,10 @@ class CustomProductWidget extends StatelessWidget {
   final double height;
   final String image;
   final String title;
+  final String id;
   final String description;
-  final double price;
-  final double discountPercentage;
+  final int price;
+  final int discountPercentage;
   final double rating;
 
   const CustomProductWidget({
@@ -20,6 +22,7 @@ class CustomProductWidget extends StatelessWidget {
     required this.width,
     required this.height,
     required this.image,
+    required this.id,
     required this.title,
     required this.description,
     required this.price,
@@ -48,10 +51,16 @@ class CustomProductWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: () => Navigator.pushNamed(context, Routes.productDetails),
+      onTap: () => Navigator.pushNamed(
+        context,
+        Routes.productDetails,
+        arguments: {
+          "id": id,
+        },
+      ),
       child: Container(
         width: width * 0.4,
-        height: height * 0.3,
+
         decoration: BoxDecoration(
           border: Border.all(
             color: ColorManager.primary.withValues(alpha: 0.3),
@@ -68,33 +77,23 @@ class CustomProductWidget extends StatelessWidget {
                 alignment: AlignmentDirectional.center,
                 children: [
                   // Not working with the lastest flutter version
-
-                  // CachedNetworkImage(
-                  //   imageUrl: image,
-                  //   height: height * 0.15,
-                  //   width: double.infinity,
-                  //   fit: BoxFit.cover,
-                  //   placeholder: (context, url) =>
-                  //       const Center(child: CircularProgressIndicator()),
-                  //   errorWidget: (context, url, error) => const Icon(Icons.error),
-                  // ),
-                  // Image.network(
-                  //   image,
-                  //   fit: BoxFit.cover,
-                  // ),
-                  ClipRRect(
-                    borderRadius:
-                        BorderRadius.vertical(top: Radius.circular(14.r)),
-                    child: Image.asset(
-                      image,
-                      fit: BoxFit.cover,
-                      width: width,
-                    ),
+                  CachedNetworkImage(
+                    imageUrl: image,
+                    height: height * 0.15,
+                    width: double.infinity,
+                    fit: BoxFit.cover,
+                    placeholder: (context, url) =>
+                        const Center(child: CircularProgressIndicator()),
+                    errorWidget: (context, url, error) =>
+                        const Icon(Icons.error),
                   ),
+                  Image.network(image, fit: BoxFit.cover),
+
                   Positioned(
-                      top: height * 0.01,
-                      right: width * 0.02,
-                      child: HeartButton(onTap: () {})),
+                    top: 10.h,
+                    right: 10.w,
+                    child: HeartButton(onTap: () {}),
+                  ),
                 ],
               ),
             ),
@@ -111,18 +110,22 @@ class CustomProductWidget extends StatelessWidget {
                         color: ColorManager.textColor,
                         fontSize: 14.sp,
                       ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                     ),
-                    SizedBox(height: height * 0.002),
+                    SizedBox(height: 5.h),
                     Text(
                       truncateDescription(description),
                       style: getRegularStyle(
                         color: ColorManager.textColor,
                         fontSize: 14.sp,
                       ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                     ),
-                    SizedBox(height: height * 0.01),
+                    SizedBox(height: 10.h),
+
                     SizedBox(
-                      width: width * 0.3,
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
@@ -145,7 +148,6 @@ class CustomProductWidget extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         SizedBox(
-                          // width: width * 0.22,
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
@@ -175,15 +177,12 @@ class CustomProductWidget extends StatelessWidget {
                                 shape: BoxShape.circle,
                                 color: ColorManager.primary,
                               ),
-                              child: const Icon(
-                                Icons.add,
-                                color: Colors.white,
-                              ),
+                              child: const Icon(Icons.add, color: Colors.white),
                             ),
                           ),
                         ),
                       ],
-                    )
+                    ),
                   ],
                 ),
               ),

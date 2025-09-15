@@ -87,11 +87,9 @@ class _HomeTabState extends State<HomeTab> {
                       child: GridView.builder(
                         scrollDirection: Axis.horizontal,
                         itemBuilder: (context, index) {
-                          return Expanded(
-                            child: CustomCategoryWidget(
-                              category:
-                                  state.categoriesResponseModel!.data[index],
-                            ),
+                          return CustomCategoryWidget(
+                            category:
+                                state.categoriesResponseModel!.data[index],
                           );
                         },
                         itemCount:

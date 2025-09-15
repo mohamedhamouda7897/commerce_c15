@@ -57,6 +57,16 @@ import '../../features/main_layout/home/domain/usecases/get_all_categories_use_c
     as _i791;
 import '../../features/main_layout/home/presentation/bloc/home_bloc.dart'
     as _i53;
+import '../../features/products_screen/data/data_source/product_remote_ds.dart'
+    as _i530;
+import '../../features/products_screen/data/repository/product_repository_impl.dart'
+    as _i99;
+import '../../features/products_screen/domain/repository/product_repository.dart'
+    as _i744;
+import '../../features/products_screen/domain/usecases/get_product_use_case.dart'
+    as _i630;
+import '../../features/products_screen/presentation/bloc/product_bloc.dart'
+    as _i923;
 import '../network/commerce_client.dart' as _i85;
 
 extension GetItInjectableX on _i174.GetIt {
@@ -69,12 +79,19 @@ extension GetItInjectableX on _i174.GetIt {
     final dioModule = _$DioModule();
     gh.factory<_i361.Dio>(() => dioModule.dio);
     gh.lazySingleton<_i85.CommerceClient>(() => dioModule.commerceClient);
+    gh.factory<_i530.ProductRemoteDs>(() => _i530.ProductRemoteDsImpl());
+    gh.factory<_i744.ProductRepository>(
+      () => _i99.ProductRepositoryImpl(gh<_i530.ProductRemoteDs>()),
+    );
     gh.factory<_i342.LoginRemoteDS>(() => _i797.LoginRemoteDSImpl());
     gh.factory<_i177.SignUpRemoteDs>(() => _i708.SignUpRemoteDsImpl());
     gh.factory<_i423.CategoriesRemoteDs>(() => _i423.CategoriesRemoteDsImpl());
     gh.factory<_i944.HomeRemoteDs>(() => _i944.HomeRemoteDsImpl());
     gh.factory<_i556.HomeRepository>(
       () => _i70.HomeRepositoryImpl(gh<_i944.HomeRemoteDs>()),
+    );
+    gh.factory<_i630.GetProductUseCase>(
+      () => _i630.GetProductUseCase(gh<_i744.ProductRepository>()),
     );
     gh.factory<_i609.CategoriesRepository>(
       () => _i215.CategoriesRepositoryImpl(gh<_i423.CategoriesRemoteDs>()),
@@ -84,6 +101,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i282.GetSubCategoriesUseCase>(
       () => _i282.GetSubCategoriesUseCase(gh<_i609.CategoriesRepository>()),
+    );
+    gh.factory<_i923.ProductBloc>(
+      () => _i923.ProductBloc(gh<_i630.GetProductUseCase>()),
     );
     gh.factory<_i354.LoginRepository>(
       () => _i918.LoginRepositoryImpl(gh<_i342.LoginRemoteDS>()),
