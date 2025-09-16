@@ -42,8 +42,13 @@ class ProductDetails extends StatelessWidget {
             case RequestState.initial:
               return const SizedBox.shrink();
             case RequestState.loading:
-              return Scaffold(
-                body: const Center(child: CircularProgressIndicator()),
+              return Container(
+                color: ColorManager.white,
+                child: Center(
+                  child: CircularProgressIndicator(
+                    color: ColorManager.primary,
+                  ),
+                ),
               );
             case RequestState.error:
               return Center(
